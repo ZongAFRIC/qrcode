@@ -3,135 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SELLIGH DISTRIBUTION – Boissons livrées partout à Banfora</title>
-<meta name="description" content="Distribution de boissons à Banfora. La fraîcheur à chaque bouteille.">
-<meta name="theme-color" content="#741d20">
-<meta property="og:title" content="SELLIGH DISTRIBUTION">
-<meta property="og:description" content="Nous livrons partout à Banfora.">
+<title>Food Invest Sarl – Fours et matériel de boulangerie</title>
+<meta name="description" content="Fours rotatifs, fours à sole, matériel de boulangerie et fabriques de glace en barres. A2I, Logiudice Forni Food Bakery Africa.">
+<meta name="theme-color" content="#0a2a78">
+<meta property="og:title" content="Food Invest Sarl">
+<meta property="og:description" content="Fours, matériel de boulangerie et fabriques de glace en barres.">
 <meta property="og:image" content="https://zongafric.github.io/qrcode/assets/carte.jpg">
 <link rel="icon" href="assets/logo.png">
 <link rel="preload" as="image" href="assets/carte.jpg">
 <style>
 @font-face{font-family:Archivo;src:url(assets/archivo-black.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--bordeaux:#741d20;--nuit:#4d1013;--vert:#235f31;--blanc:#fff;--gris:#eeefee;--encre:#2a1213;
- --rouge:#d8262c;--orange:#f28a1c;--vertc:#17934a;--bleu:#1c5fb8}
+:root{--bleu:#0a2a78;--nuit:#071d55;--ciel:#4db1f2;--rouge:#e3141c;--vert:#12752f;--blanc:#fff;--encre:#0b1533}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:Figtree,system-ui,sans-serif;color:var(--blanc);background:var(--nuit);display:flex;flex-direction:column;
+body{font-family:Figtree,system-ui,sans-serif;color:var(--blanc);background:var(--bleu);display:flex;flex-direction:column;
  height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%}
-h1,h2,.gros{font-family:Archivo,Impact,sans-serif;font-weight:400;text-wrap:balance}
+h1,h2{font-family:Archivo,Impact,sans-serif;font-weight:400;text-wrap:balance;line-height:1.1}
 button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ciel);outline-offset:2px}
+[hidden]{display:none!important}
 
-nav{display:flex;justify-content:center;gap:4px;padding:max(6px,env(safe-area-inset-top)) 10px 0;flex:none}
-nav button{min-height:44px;padding:0 14px;font-weight:600;font-size:15px;opacity:.75;border-bottom:3px solid transparent}
-nav button[aria-current=step]{opacity:1;border-color:var(--orange)}
+nav{display:flex;justify-content:center;padding:max(6px,env(safe-area-inset-top)) 6px 0;flex:none}
+nav button{min-height:44px;padding:0 12px;font-weight:600;font-size:15px;opacity:.8;border-bottom:3px solid transparent}
+nav button[aria-current=step]{opacity:1;border-color:var(--ciel)}
 main{flex:1;min-height:0;position:relative}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
  padding:12px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .scene.on{opacity:1;visibility:visible}
-
-/* Carte */
-#carte img{width:min(100%,1050px);max-height:62%;object-fit:contain;border-radius:10px}
 .note{text-wrap:balance;font-size:16px;text-align:center;line-height:1.4;max-width:34ch}
-.casiers{display:flex;gap:4px;width:min(100%,460px)}
-.casier{flex:1;aspect-ratio:1/.85;border-radius:3px;background:#ffffff24;position:relative}
-.casier i{position:absolute;inset:0;border-radius:inherit;background:var(--c);opacity:0;transform:translateY(-16px);transition:transform .25s ease-in,opacity .15s}
-.casier i::before{content:"";position:absolute;left:18%;right:18%;top:22%;height:24%;background:#0004;border-radius:2px}
-.casier.plein i{opacity:1;transform:none}
 
-/* Vidéo */
-.cadre{position:relative;width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+#carte img{width:min(100%,1000px);max-height:70%;object-fit:contain;border-radius:8px}
+.jauge{width:min(100%,460px);height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;flex:none}
+.jauge i{display:block;height:100%;background:var(--ciel);transform-origin:left;transform:scaleX(0);transition:transform .2s linear}
+
+.cadre{position:relative;width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
 video{width:100%;height:100%;display:block}
 #son,#lire{position:absolute;left:50%;transform:translateX(-50%);background:var(--blanc);color:var(--nuit);font-weight:700;
  border-radius:99px;min-height:48px;padding:0 22px;white-space:nowrap}
 #son{bottom:14px}#lire{top:50%;translate:0 -50%}
-[hidden]{display:none!important}
 
-/* Prospectus */
-#prospectus{gap:8px;padding:8px 8px 4px}
-.livret{flex:1;min-height:0;width:100%;display:grid;place-items:center;container-type:size;perspective:1800px}
-.pages{position:relative;width:min(100cqw,calc(100cqh*148/210));aspect-ratio:148/210}
-.page{position:absolute;inset:0;container-type:size;overflow:hidden;background:var(--blanc);color:var(--encre);
- transform-origin:left center;backface-visibility:hidden;-webkit-backface-visibility:hidden;
- transition:transform .9s cubic-bezier(.5,.05,.3,1),visibility 0s .9s;visibility:hidden}
-.on .page.vue,.on .page.dessous{visibility:visible;transition-delay:0s,0s}
-.page.tournee{transform:rotateY(-180deg)}
-.commandes{display:flex;align-items:center;justify-content:center;gap:6px;width:min(100%,460px);flex:none}
-.commandes button{min-width:46px;min-height:44px;font-weight:700;font-size:15px}
-.commandes button:disabled{opacity:.3}
-.commandes .casiers{flex:1}
-.commandes .casier.ici i{outline:2px solid #fff;outline-offset:1px}
+#prospectus{gap:8px;padding:8px 8px 4px;justify-content:flex-start}
+.choix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,720px);flex:none}
+.choix button{min-height:48px;padding:4px;border-radius:6px;background:#ffffff1f;font-weight:600;font-size:13px;line-height:1.15}
+.choix button[aria-pressed=true]{background:var(--blanc);color:var(--bleu)}
+.livret{flex:1;min-height:0;width:100%;display:block;padding:0}
+.livret img{width:100%;height:100%;object-fit:contain;display:block;transition:opacity .25s}
+.commandes{display:flex;align-items:center;justify-content:space-between;gap:4px;width:min(100%,460px);flex:none}
+.commandes button,.commandes a{min-width:46px;min-height:44px;font-weight:700;font-size:15px;display:grid;place-items:center;padding:0 8px;text-decoration:none}
+.commandes button:disabled{opacity:.35}
+#numero{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;min-width:44px;text-align:center}
 
-/* Mise en page des pages (unités relatives à la page) */
-.page img.photo{position:absolute;left:0;width:100%;object-fit:cover}
-.page h2,.page h1{line-height:1.02;letter-spacing:-.01em}
-.page p,.page li{font-size:4.5cqw;line-height:1.42}
-.corps{position:absolute;left:8cqw;right:8cqw}
-.bande{position:absolute;left:0;right:0;bottom:0;height:3.4cqw;
- background:repeating-linear-gradient(90deg,var(--rouge) 0 10cqw,var(--orange) 10cqw 20cqw,var(--vertc) 20cqw 30cqw,var(--bleu) 30cqw 40cqw)}
-.p1{background:var(--bordeaux);color:#fff}
-.p1 .photo{top:0;height:76cqw;object-position:60% 50%}
-.p1 .logo{position:absolute;left:8cqw;top:56cqw;width:37cqw}
-.p1 .corps{top:97cqw}
-.p1 h1{font-size:10.4cqw}
-.p1 p{font-size:5.4cqw;margin-top:3.4cqw}
-.p2 .photo{top:0;height:66cqw;object-position:50% 20%}
-.p2 .corps{top:73cqw}
-.p2 h2{color:var(--vert);font-size:8.4cqw;margin-bottom:4cqw}
-.p2 p+p{margin-top:2.6cqw}
-.p3{background:var(--orange)}
-.p3 .photo{bottom:3.4cqw;height:68cqw;object-position:50% 60%}
-.p3 .corps{top:8cqw}
-.p3 h2{font-size:10.6cqw;color:var(--nuit);margin-bottom:4cqw}
-.p3 p{font-weight:500}
-.p4{background:var(--vert);color:#fff}
-.p4 .corps{top:8cqw}
-.p4 h2{font-size:9.6cqw}
-.p4 figure{position:absolute;left:0;right:0;display:grid;align-items:center}
-.p4 figure img{width:52cqw;height:43cqw;object-fit:cover;display:block}
-.p4 figcaption{font-size:4.5cqw;line-height:1.35}
-.p4 figcaption b{display:block;font-size:5.6cqw;margin-bottom:1cqw}
-.p4 .a{top:44cqw;grid-template-columns:52cqw 1fr}.p4 .a figcaption{padding:0 6cqw}
-.p4 .b{top:90cqw;grid-template-columns:1fr 52cqw}.p4 .b figcaption{padding:0 5cqw 0 8cqw}
-.p5{background:var(--gris)}
-.p5 .corps{top:9cqw}
-.p5 h2{color:var(--bordeaux);font-size:10.6cqw;margin-bottom:8cqw}
-.p5 ol{list-style:none;padding:0;display:grid;gap:6.5cqw}
-.p5 li{display:grid;grid-template-columns:15cqw 1fr;gap:5cqw;align-items:start}
-.p5 li>span{font-family:Archivo;font-size:8cqw;line-height:13cqw;text-align:center;color:#fff;background:var(--c);border-radius:1.4cqw}
-.p5 li b{display:block;font-size:5.8cqw;line-height:1.2;margin-bottom:1cqw}
-.p5 .fin{margin-top:9cqw;font-weight:700;color:var(--vert);font-size:5.2cqw}
-.p6{background:var(--bordeaux);color:#fff}
-.p6 .corps{top:8cqw}
-.p6 h2{font-size:9.6cqw;margin-bottom:4cqw}
-.p6 .nom{font-weight:700;font-size:5cqw}
-.p6 dl{margin-top:3cqw;display:grid;gap:2cqw}
-.p6 dt{font-size:3.9cqw;opacity:.85}
-.p6 dd{margin:0;font-weight:700;font-size:6cqw;line-height:1.2}
-.p6 dd.mail{font-size:5cqw}
-.p6 a{text-decoration:none}
-.p6 .qr{position:absolute;right:8cqw;bottom:7cqw;width:31cqw;background:#fff;color:var(--nuit);border-radius:2cqw;text-align:center;
- font-size:3.1cqw;font-weight:700;line-height:1.2;padding-bottom:2cqw;overflow:hidden}
-.p6 .qr img{width:100%;display:block}
-.p6 .devise{position:absolute;left:8cqw;bottom:12cqw;width:46cqw;font-size:4.8cqw;line-height:1.35}
+#loupe{position:fixed;inset:0;z-index:9;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+#loupe img{display:block;width:max(100vw,1300px);max-width:none}
+#fermer{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:10;background:var(--bleu);color:#fff;font-weight:700;min-height:48px;padding:0 20px;border-radius:99px}
+
+#contact{overflow:auto;justify-content:flex-start}
+.fiche{width:min(100%,560px);margin:auto;background:var(--blanc);color:var(--encre);border-radius:8px;padding:22px 20px}
+.fiche .logo{width:150px;display:block;margin-bottom:14px}
+.fiche h2{font-size:25px;color:var(--bleu)}
+.fiche p{line-height:1.45;margin-top:4px}
+.fiche ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid #d5dbea}
+.fiche li{border-bottom:1px solid #d5dbea}
+.fiche li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:center;min-height:50px;padding:6px 0;text-decoration:none}
+.fiche li b{font-size:17px;overflow-wrap:anywhere}
+.bas{display:grid;grid-template-columns:1fr 112px;gap:14px;margin-top:16px;align-items:end;font-size:15px}
+.bas img{width:100%;display:block}
 
 footer{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));width:min(100%,560px);margin:auto}
 footer a{min-height:48px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;background:var(--blanc);color:var(--nuit)}
 footer a.wa{background:var(--vert);color:#fff}
-
-@media (max-height:480px){footer{display:none}#carte img{max-height:70%}.scene{gap:8px}.cadre{width:min(100%,calc((100dvh - 80px)*16/9))}}
-@media (prefers-reduced-motion:reduce){.page{transition:none}.casier i{transition:none}.scene{transition:none}}
-@page{size:148mm 210mm;margin:0}
-@media print{
- html,body{height:auto;overflow:visible;display:block;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- nav,footer,.commandes,#carte,#video{display:none!important}
- main,#prospectus,.livret,.pages{position:static;display:block;padding:0;width:148mm;height:auto;aspect-ratio:auto;container-type:normal;opacity:1;visibility:visible;perspective:none}
- .page{position:relative;inset:auto;width:148mm;height:209.9mm;visibility:visible!important;transform:none!important;break-after:page;break-inside:avoid}
- .page:last-child{break-after:auto}
-}
+@media (max-height:480px){footer{display:none}.scene{gap:8px}.cadre{width:min(100%,calc((100dvh - 80px)*16/9))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -139,108 +83,89 @@ footer a.wa{background:var(--vert);color:#fff}
   <button data-vers="carte" aria-current="step">Carte</button>
   <button data-vers="video">Vidéo</button>
   <button data-vers="prospectus">Prospectus</button>
+  <button data-vers="contact">Contact</button>
 </nav>
 
 <main>
   <section class="scene on" id="carte" aria-label="Carte de visite">
-    <img id="imgcarte" src="assets/carte.jpg" width="1050" height="600"
-      alt="Carte de visite de SELLIGH DISTRIBUTION : Sanwe Gilles Hien, le responsable, Banfora. WhatsApp +226 70 93 43 06, téléphone +226 78 20 39 20, WhatsApp Business +226 76 69 09 93, hiensanwegilles@gmail.com">
-    <div class="casiers" id="compte" aria-hidden="true"></div>
+    <img id="imgcarte" src="assets/carte.jpg" width="1400" height="800"
+      alt="Carte de visite A2I, Logiudice Forni Food Bakery Africa : Santomenna Gaetan, Président Directeur Général, Food Invest Sarl. Téléphones +33 6 21 51 67 10 et +226 60 60 11 11.">
+    <div class="jauge" aria-hidden="true"><i id="jaugecarte"></i></div>
     <p class="note" id="notecarte">Touchez l’écran une fois pour entendre la vidéo qui suit.</p>
   </section>
 
   <section class="scene" id="video" aria-label="Vidéo">
     <div class="cadre">
-      <video id="film" src="assets/video.mp4" poster="assets/affiche-video.jpg" preload="auto" playsinline webkit-playsinline></video>
+      <video id="film" src="assets/video.mp4" poster="assets/affiche-video.jpg" preload="metadata" playsinline webkit-playsinline controls></video>
       <button id="son" hidden>Activer le son</button>
       <button id="lire" hidden>Lire la vidéo</button>
     </div>
-    <p class="note">Le prospectus s’ouvre à la fin de la vidéo.</p>
+    <p class="note">Les prospectus s’ouvrent à la fin de la vidéo.</p>
   </section>
 
   <section class="scene" id="prospectus" aria-label="Prospectus">
-    <div class="livret"><div class="pages" id="pages">
-      <article class="page p1">
-        <img class="photo" src="assets/camion.jpg" alt="Camion chargé de casiers de boissons">
-        <img class="logo" src="assets/logo.png" alt="Logo SELLIGH DISTRIBUTION">
-        <div class="corps"><h1>SELLIGH DISTRIBUTION</h1><p>La fraîcheur à chaque bouteille</p></div>
-        <div class="bande"></div>
-      </article>
-      <article class="page p2">
-        <img class="photo" src="assets/depot.jpg" alt="Dépôt de boissons SELLIGH DISTRIBUTION">
-        <div class="corps"><h2>Votre distributeur de boissons à Banfora</h2>
-        <p>SELLIGH DISTRIBUTION vous fournit en boissons, en casiers et en packs, et les apporte jusqu’à vous.</p>
-        <p>Du stock à la satisfaction, nous assurons.</p></div>
-        <div class="bande"></div>
-      </article>
-      <article class="page p3">
-        <div class="corps"><h2>Des casiers pour tous les goûts</h2>
-        <p>Cola, orange, citron&nbsp;: composez votre commande et mélangez les casiers selon vos besoins.</p></div>
-        <img class="photo" src="assets/camion-casiers.jpg" alt="Casiers de boissons rangés dans le camion">
-        <div class="bande"></div>
-      </article>
-      <article class="page p4">
-        <div class="corps"><h2>Nous livrons partout à Banfora</h2></div>
-        <figure class="a"><img src="assets/tricycle.jpg" alt="Tricycle de livraison"><figcaption><b>En tricycle</b>Pour les livraisons de quartier.</figcaption></figure>
-        <figure class="b"><figcaption><b>En camion</b>Pour les grandes quantités.</figcaption><img src="assets/camion.jpg" alt="Camion de livraison"></figure>
-        <div class="bande"></div>
-      </article>
-      <article class="page p5">
-        <div class="corps"><h2>Commander, c’est simple</h2>
-        <ol>
-          <li><span style="--c:var(--rouge)">1</span><p><b>Contactez-nous</b>Par appel ou sur WhatsApp.</p></li>
-          <li><span style="--c:var(--vertc)">2</span><p><b>Dites-nous tout</b>Les boissons, le nombre de casiers et votre adresse.</p></li>
-          <li><span style="--c:var(--bleu)">3</span><p><b>Recevez vos boissons</b>Nous vous livrons à Banfora.</p></li>
-        </ol>
-        <p class="fin">Faites confiance à notre service de distribution.</p></div>
-        <div class="bande"></div>
-      </article>
-      <article class="page p6">
-        <div class="corps"><h2>Passez votre commande</h2>
-        <p class="nom">Sanwe Gilles Hien, le responsable</p>
-        <dl>
-          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/22670934306">+226 70 93 43 06</a></dd></div>
-          <div><dt>Téléphone</dt><dd><a href="tel:+22678203920">+226 78 20 39 20</a></dd></div>
-          <div><dt>WhatsApp Business</dt><dd><a href="https://wa.me/22676690993">+226 76 69 09 93</a></dd></div>
-          <div><dt>E-mail</dt><dd class="mail"><a href="mailto:hiensanwegilles@gmail.com">hiensanwegilles@gmail.com</a></dd></div>
-        </dl></div>
-        <p class="devise">Banfora<br>La fraîcheur à chaque bouteille</p>
-        <div class="qr"><img src="qrcode.png" alt="QR code de cette page">Scannez et partagez</div>
-        <div class="bande"></div>
-      </article>
-    </div></div>
+    <div class="choix" id="choix"></div>
+    <button class="livret" id="livret" aria-label="Agrandir la page"><img id="vue" alt=""></button>
+    <div class="jauge" aria-hidden="true"><i id="jaugepage"></i></div>
     <div class="commandes">
       <button id="prec" aria-label="Page précédente">←</button>
-      <div class="casiers" id="reperes" aria-hidden="true"></div>
+      <span id="numero"></span>
       <button id="suiv" aria-label="Page suivante">→</button>
       <button id="pause">Pause</button>
-      <a href="prospectus.pdf" download style="min-height:44px;display:grid;place-items:center;font-weight:700;font-size:15px;padding:0 6px">PDF</a>
+      <a id="pdf" download>PDF</a>
+    </div>
+  </section>
+
+  <section class="scene" id="contact" aria-label="Contact">
+    <div class="fiche">
+      <img class="logo" src="assets/logo.png" alt="A2I">
+      <h2>Santomenna Gaetan</h2>
+      <p>Président Directeur Général<br>Food Invest Sarl<br>Logiudice Forni Food Bakery Africa</p>
+      <ul>
+        <li><a href="https://wa.me/22660601111"><span>WhatsApp</span><b>+226 60 60 11 11</b></a></li>
+        <li><a href="tel:+33621516710"><span>Téléphone</span><b>+33 6 21 51 67 10</b></a></li>
+        <li><a href="mailto:foodinvest.dg@gmail.com"><span>E-mail</span><b>foodinvest.dg@gmail.com</b></a></li>
+        <li><a href="mailto:foodbakeryafrica.dg@gmail.com"><span>E-mail</span><b>foodbakeryafrica.dg@gmail.com</b></a></li>
+      </ul>
+      <div class="bas">
+        <div><p><b>France</b><br>77000 Melun<br>239 Rue des Etoffes, 34400 Lunel</p>
+        <p><b>Italie</b><br>34470 Arcole, Vérone</p></div>
+        <img src="qrcode.png" alt="QR code de cette page">
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <a href="tel:+22678203920">Appeler</a>
-  <a class="wa" href="https://wa.me/22670934306">WhatsApp</a>
+  <a href="tel:+22660601111">Appeler</a>
+  <a class="wa" href="https://wa.me/22660601111">WhatsApp</a>
 </footer>
+<div id="loupe" role="dialog" aria-label="Page agrandie" hidden><button id="fermer">Fermer</button><img id="grande" alt=""></div>
 
 <script>
 const DUREE_CARTE = 15;   // secondes d'affichage de la carte
-const DUREE_PAGE  = 8;    // secondes par page du prospectus
+const DUREE_PAGE  = 8;    // secondes par page de prospectus
+const PROSPECTUS = [      // titre court, description, nombre de pages
+  ['Four rotatif', 'Fours à chariot rotatif, gasoil ou gaz', 6],
+  ['Four à sole', 'Fours à sole, bois, gasoil ou gaz', 6],
+  ['Production', 'Comparatif de production par type de four rotatif', 4],
+  ['Glace en barres', 'Ligne de production de glace en barres', 3]
+];
 
 const $ = id => document.getElementById(id), film = $('film');
-const couleurs = ['--rouge','--orange','--vertc','--bleu'];
-const poser = (el,n) => { for (let i=0;i<n;i++) el.insertAdjacentHTML('beforeend',
-  `<div class="casier" style="--c:var(${couleurs[i%4]})"><i></i></div>`); };
-poser($('compte'), DUREE_CARTE);
+const pages = PROSPECTUS.flatMap(([,d,n],p) => Array.from({length:n}, (_,i) =>
+  ({p, i, n, src:`prospectus/p${p+1}-${i+1}.jpg`, alt:`${d}, page ${i+1} sur ${n}`})));
+PROSPECTUS.forEach(([t],p) => {
+  const b = document.createElement('button'); b.textContent = t;
+  b.onclick = () => montrer(pages.findIndex(x => x.p === p)); $('choix').append(b);
+});
+const jauge = (el,v) => el.style.transform = `scaleX(${Math.min(v,1)})`;
 
 let scene = 'carte', temps = 0, page = 0, enPause = false, sonDebloque = false, attenteLecture = 0;
-const pages = [...document.querySelectorAll('.page')];
-poser($('reperes'), pages.length);
 
 function aller(vers){
-  if (scene === 'video' && vers !== 'video') film.pause();
   scene = vers; temps = 0; attenteLecture = 0;
+  if (vers !== 'video') film.pause();
   document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === vers));
   document.querySelectorAll('nav button').forEach(b =>
     b.dataset.vers === vers ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'));
@@ -265,8 +190,9 @@ async function lancerVideo(){
 }
 $('son').onclick = () => { film.muted = false; film.currentTime = 0; film.play(); $('son').hidden = true; };
 $('lire').onclick = () => { attenteLecture = 0; lancerVideo(); };
-film.onended = () => { if (scene === 'video') aller('prospectus'); };
-film.onerror = () => { if (scene === 'video') aller('prospectus'); };
+film.onplay = () => { attenteLecture = 0; $('lire').hidden = true; };
+film.onvolumechange = () => { if (!film.muted) $('son').hidden = true; };
+film.onended = film.onerror = () => { if (scene === 'video') aller('prospectus'); };
 
 // Un toucher sur la carte autorise le son de la vidéo (nécessaire sur iPhone)
 $('carte').addEventListener('click', () => {
@@ -280,27 +206,35 @@ $('carte').addEventListener('click', () => {
 
 function montrer(n){
   page = Math.max(0, Math.min(pages.length-1, n)); temps = 0;
-  pages.forEach((p,i) => {
-    p.style.zIndex = pages.length - i;
-    p.classList.toggle('tournee', i < page);
-    p.classList.toggle('vue', i === page);
-    p.classList.toggle('dessous', i === page+1);
-    p.inert = i !== page;
-  });
-  [...$('reperes').children].forEach((c,i) => { c.classList.toggle('plein', i <= page); c.classList.toggle('ici', i === page); });
+  const x = pages[page], v = $('vue');
+  v.src = x.src; v.alt = x.alt;
+  if (pages[page+1]) new Image().src = pages[page+1].src;
+  [...$('choix').children].forEach((b,i) => b.setAttribute('aria-pressed', i === x.p));
+  $('numero').textContent = `${x.i+1} / ${x.n}`;
+  $('pdf').href = `prospectus/prospectus-${x.p+1}.pdf`;
+  $('pdf').setAttribute('aria-label', `Télécharger le PDF : ${PROSPECTUS[x.p][1]}`);
   $('prec').disabled = page === 0;
   $('suiv').disabled = page === pages.length-1;
-  $('pause').textContent = page === pages.length-1 ? 'Revoir' : enPause ? 'Lire' : 'Pause';
 }
 function mettrePause(v){ enPause = v; $('pause').textContent = v ? 'Lire' : 'Pause'; }
 $('prec').onclick = () => montrer(page-1);
 $('suiv').onclick = () => montrer(page+1);
-$('pause').onclick = () => { if (page === pages.length-1) aller('carte'); else { temps = 0; mettrePause(!enPause); } };
-let x0 = null;
-$('pages').addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
-$('pages').addEventListener('touchend', e => { if (x0 === null) return;
-  const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 40) montrer(page + (d < 0 ? 1 : -1)); });
-document.addEventListener('keydown', e => { if (scene !== 'prospectus') return;
+$('pause').onclick = () => { temps = 0; mettrePause(!enPause); };
+
+// Toucher une page l'agrandit et met le défilement en pause
+let x0 = null, glisse = false;
+$('livret').addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; glisse = false; }, {passive:true});
+$('livret').addEventListener('touchend', e => { if (x0 === null) return;
+  const d = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(d) > 40) { glisse = true; montrer(page + (d < 0 ? 1 : -1)); } });
+$('livret').onclick = () => { if (glisse) { glisse = false; return; }
+  mettrePause(true); $('grande').src = pages[page].src; $('grande').alt = pages[page].alt;
+  $('loupe').hidden = false; $('loupe').scrollTo(0,0); $('fermer').focus(); };
+const fermer = () => { $('loupe').hidden = true; $('livret').focus(); };
+$('fermer').onclick = fermer;
+document.addEventListener('keydown', e => {
+  if (!$('loupe').hidden) { if (e.key === 'Escape') fermer(); return; }
+  if (scene !== 'prospectus') return;
   if (e.key === 'ArrowRight') montrer(page+1); if (e.key === 'ArrowLeft') montrer(page-1); });
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.vers));
 
@@ -311,13 +245,14 @@ setInterval(() => {
   if (document.hidden) return;
   if (scene === 'carte') {
     if (!$('imgcarte').complete) return;
-    temps += dt;
-    [...$('compte').children].forEach((c,i) => c.classList.toggle('plein', i < temps));
+    temps += dt; jauge($('jaugecarte'), temps/DUREE_CARTE);
     if (temps >= DUREE_CARTE) aller('video');
   } else if (scene === 'video') {
     if (attenteLecture) { temps += dt; if (temps >= attenteLecture) aller('prospectus'); }
-  } else if (!enPause && page < pages.length-1) {
-    temps += dt; if (temps >= DUREE_PAGE) montrer(page+1);
+  } else if (scene === 'prospectus') {
+    if (!enPause && $('vue').complete) temps += dt;
+    jauge($('jaugepage'), temps/DUREE_PAGE);
+    if (temps >= DUREE_PAGE) page < pages.length-1 ? montrer(page+1) : aller('contact');
   }
 }, 200);
 document.addEventListener('visibilitychange', () => {
